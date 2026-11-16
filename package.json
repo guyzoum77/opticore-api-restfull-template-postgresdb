@@ -5,23 +5,23 @@
   "scripts": {
     "opticore": "tsx src/app/bin/console.bin.ts",
     "start:prod": "tsx server.ts",
-    "start:dev": " tsx server.ts",
+    "start:dev": "tsx server.ts",
     "test": "tsx --test \"tests/**/*.test.ts\"",
-    "deploy:prod": "npm run build && pm2 start ecosystem.config.js --only prod",
+    "deploy:prod": "pm2 start ecosystem.config.js --only prod",
     "deploy:dev": "pm2 start ecosystem.config.js --only dev",
     "lint": "eslint src/ config/ tests/ server.ts",
     "lint:fix": "eslint --fix src/ config/ tests/ server.ts"
   },
   "repository": {
     "type": "git",
-    "url": "git+ https://github.com/guyzoum77/opticore-api-restfull-template-postgresdb.git"
+    "url": "git+https://github.com/guyzoum77/opticore-api-restfull-template-postgresdb.git"
   },
   "author": "Guy-serge Kouacou",
   "license": "MIT",
   "bugs": {
-    "url": "https://github.com/guyzoum77/opticore-api-restfull-template-postgresdb.git/issues"
+    "url": "https://github.com/guyzoum77/opticore-api-restfull-template-postgresdb/issues"
   },
-  "homepage": "https://github.com/guyzoum77/opticore-api-restfull-template-postgresdb.git#readme",
+  "homepage": "https://github.com/guyzoum77/opticore-api-restfull-template-postgresdb#readme",
   "dependencies": {
     "@types/gradient-string": "^1.1.6",
     "nunjucks": "^3.2.4",

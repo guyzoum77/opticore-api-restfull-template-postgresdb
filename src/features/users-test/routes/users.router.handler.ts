@@ -9,13 +9,13 @@ export const UsersTestHandlerRouter: () => IMultipleRouteDefinition = () => {
                 path: `/users`,
                 method: "get",
                 middlewares: [],
-                handler: async () => await UsersController.findAll()
+                handler: async (ctx: ICustomContext) => await UsersController.findAll(ctx.res)
             },
             {
                 path: `/users/:id`,
                 method: "get",
                 middlewares: [],
-                handler: async (ctx: ICustomContext) => await UsersController.findById(ctx.req)
+                handler: async (ctx: ICustomContext) => await UsersController.findById(ctx.req, ctx.res)
             },
             {
                 path: `/add-users`,
@@ -27,13 +27,13 @@ export const UsersTestHandlerRouter: () => IMultipleRouteDefinition = () => {
                 path: `/users/:id`,
                 method: "put",
                 middlewares: [],
-                handler: async (ctx: ICustomContext) => await UsersController.update(ctx.req)
+                handler: async (ctx: ICustomContext) => await UsersController.update(ctx.req, ctx.res)
             },
             {
                 path: `/users/:id`,
                 method: "delete",
                 middlewares: [],
-                handler: async (ctx: ICustomContext) => await UsersController.delete(ctx.req)
+                handler: async (ctx: ICustomContext) => await UsersController.delete(ctx.req, ctx.res)
             }
         ]
     );
