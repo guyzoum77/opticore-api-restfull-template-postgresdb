@@ -5,7 +5,6 @@
     "emitDecoratorMetadata": true,
     "module": "NodeNext",
     "moduleResolution": "NodeNext",
-    "baseUrl": "./src",
     "typeRoots": ["./node_modules/@types"],
     "sourceMap": true,
     "outDir": "./dist",
@@ -17,16 +16,12 @@
     "alwaysStrict": true,
     "skipLibCheck": true
   },
-  "exclude": ["node_modules"],
+  "exclude": ["node_modules", "dist", ".claude"],
   "include": [
+    "server.ts",
     "src/**/*.ts",
     "src/**/*.json",
-    ".env",
-    "node_modules/@types/node/globals.d.ts",
-    "node_modules/@types/node/globals.d.ts"
-  ],
-  "ts-node": {
-    "esm": true,
-    "experimentalSpecifierResolution": "node"
-  }
+    "config/**/*.ts",
+    "tests/**/*.ts"
+  ]
 }

@@ -2,10 +2,13 @@ const js = require("@eslint/js");
 const globals = require("globals");
 const tsPlugin = require("@typescript-eslint/eslint-plugin");
 const tsParser = require("@typescript-eslint/parser");
-const importPlugin = require("eslint-plugin-import");
+// eslint-plugin-import-x: the ESLint 10 compatible fork, registered under the "import" name so the rules keep their "import/" prefix.
+const importPlugin = require("eslint-plugin-import-x");
 
 
 module.exports = [
+    { ignores: ["dist/**", "logs/**", "coverage/**", ".claude/**", "node_modules/**"] },
+    js.configs.recommended,
     {
         files: ["**/*.ts", "**/*.js"],
         languageOptions: {
@@ -53,5 +56,14 @@ module.exports = [
             "@typescript-eslint/explicit-function-return-type": "off",
         },
     },
-    js.configs.recommended,
+    {
+        // TypeScript checks undefined names and redeclarations itself (overloads, NodeJS types…); the core rules
+        // only report false positives there, as typescript-eslint documents. Unused variables: its own rule.
+        files: ["**/*.ts"],
+        rules: {
+            "no-undef": "off",
+            "no-redeclare": "off",
+            "no-unused-vars": "off",
+        },
+    },
 ];

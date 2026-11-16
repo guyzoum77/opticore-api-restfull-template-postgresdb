@@ -6,11 +6,11 @@
     "opticore": "tsx src/app/bin/console.bin.ts",
     "start:prod": "tsx server.ts",
     "start:dev": " tsx server.ts",
-    "test": "jest --forceExit --detectOpenHandles",
+    "test": "tsx --test \"tests/**/*.test.ts\"",
     "deploy:prod": "npm run build && pm2 start ecosystem.config.js --only prod",
     "deploy:dev": "pm2 start ecosystem.config.js --only dev",
-    "lint": "ESLINT_USE_FLAT_CONFIG=true eslint --ext .ts src/",
-    "lint:fix": "ESLINT_USE_FLAT_CONFIG=true eslint --fix --ext .ts src/"
+    "lint": "eslint src/ config/ tests/ server.ts",
+    "lint:fix": "eslint --fix src/ config/ tests/ server.ts"
   },
   "repository": {
     "type": "git",
@@ -25,46 +25,42 @@
   "dependencies": {
     "@types/gradient-string": "^1.1.6",
     "nunjucks": "^3.2.4",
-    "opticore-cli": "^1.0.11",
-    "opticore-dependency-inject": "^1.0.13",
-    "opticore-env-access": "^1.0.30",
-    "opticore-express": "^1.0.9",
-    "opticore-http-response": "^1.0.13",
-    "opticore-logger": "^1.0.36",
-    "opticore-postgres": "^1.0.5",
-    "opticore-profiler": "^1.0.9",
-    "opticore-router": "^1.0.26",
-    "opticore-server-logger": "^1.0.19",
-    "opticore-webapp": "^1.0.95",
-    "opticore-webapp-core": "^1.0.26",
+    "opticore-cli": "^1.0.14",
+    "opticore-dependency-inject": "^1.0.14",
+    "opticore-env-access": "^1.0.31",
+    "opticore-express": "^1.0.10",
+    "opticore-http-response": "^1.0.14",
+    "opticore-logger": "^1.0.37",
+    "opticore-postgres": "^1.0.6",
+    "opticore-profiler": "^1.0.12",
+    "opticore-router": "^1.0.27",
+    "opticore-server-logger": "^1.0.20",
+    "opticore-webapp": "^1.0.96",
+    "opticore-webapp-core": "^1.0.27",
     "reflect-metadata": "^0.2.2"
   },
   "devDependencies": {
-    "@eslint/eslintrc": "^3.3.6",
     "@eslint/js": "^10.0.1",
-    "@types/node": "^22.14.0",
-    "@typescript-eslint/eslint-plugin": "^8.68.0",
-    "@typescript-eslint/parser": "^8.68.0",
-    "concurrently": "^10.0.5",
+    "@types/node": "^26.6.6",
+    "@typescript-eslint/eslint-plugin": "^8.72.2",
+    "@typescript-eslint/parser": "^8.72.2",
+    "concurrently": "^10.0.7",
     "cross-env": "^10.1.0",
-    "eslint": "^10.9.1",
-    "globals": "^17.11.0",
-    "supertest": "^7.1.1",
-    "tsx": "^4.19.4",
+    "eslint": "^10.15.0",
+    "globals": "^17.14.0",
+    "supertest": "^7.3.2",
+    "tsx": "^4.23.15",
     "typescript": "^6.0.3",
-    "typescript-eslint": "^8.68.0"
+    "typescript-eslint": "^8.72.2",
+    "eslint-plugin-import-x": "^4.18.1"
   },
   "overrides": {
-    "qs": "^6.15.3",
-    "jws": "^3.2.3",
-    "brace-expansion": "^1.1.18",
-    "lodash": "^4.18.1",
-    "minimatch": "^3.1.5",
-    "shell-quote": "^1.10.0",
-    "flatted": "^3.4.4",
-    "glob": "^10.5.0",
-    "rollup": "^4.62.4",
-    "esbuild": "^0.28.1",
-    "diff": "^4.0.4"
+    "minimatch": "^11.0.8",
+    "opticore-postgres": {
+      "postgres": "3.4.9"
+    }
+  },
+  "engines": {
+    "node": ">=26.12.1"
   }
 }
