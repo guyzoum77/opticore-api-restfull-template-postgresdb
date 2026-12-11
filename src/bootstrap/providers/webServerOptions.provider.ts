@@ -12,14 +12,16 @@ import { ILoggerConfig, LoggerCore } from "opticore-logger";
  */
 export const webServerOptions = (): TWebServerOptions => {
     const environment: IEnvVariables = getEnvironmentValue(envPath);
-    const yamlParsing: YamlParsing = new YamlParsing(environment.defaultLocal, envPath);
-    new LocalLanguageLoader(environment.defaultLocal, yamlParsing.absolutPath()).load();
+    // unset values are undefined (opticore-env-access 1.0.32): "" makes the start report the missing DEFAULT_LOCAL_LANG
+    const localLanguage: string = environment.defaultLocal ?? "";
+    const yamlParsing: YamlParsing = new YamlParsing(localLanguage, envPath);
+    new LocalLanguageLoader(localLanguage, yamlParsing.absolutPath()).load();
 
     return {
         app: express(),
-        corsOriginOptions: yamlParsing.readFile(environment.corsOptions),
+        corsOriginOptions: yamlParsing.readFile(environment.corsOptions ?? "config/cors/corsOptions.yaml"),
         environmentPath: envPath,
-        localLanguage: environment.defaultLocal,
+        localLanguage,
         loggerConfig: new LoggerCore(loggerConfig(envPath) as ILoggerConfig),
         hotReload: {
             rootDir: environment.rootDir,
